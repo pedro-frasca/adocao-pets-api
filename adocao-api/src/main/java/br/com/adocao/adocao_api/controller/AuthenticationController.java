@@ -23,7 +23,13 @@ public class AuthenticationController {
     public ResponseEntity login(@RequestBody LoginDTO data){
         var usernamePassword = new UsernamePasswordAuthenticationToken(data.email(), data.senha());
         var auth = this.authenticationManager.authenticate(usernamePassword);
-        var token = tokenService.gerarToken((Usuario) auth.getPrincipal());
-        return ResponseEntity.ok(new TokenDTO(token));
+
+        // Pega o usuário logado
+        Usuario usuario = (Usuario) auth.getPrincipal();
+
+        var token = tokenService.gerarToken(usuario);
+
+        // Retorna o token E o nome do usuário
+        return ResponseEntity.ok(new TokenDTO(token, usuario.getNome()));
     }
 }

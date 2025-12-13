@@ -1,4 +1,5 @@
 package br.com.adocao.adocao_api.dto;
 
-public record TokenDTO(String token) {
+// Agora aceita token E nome
+public record TokenDTO(String token, String nome) {
 }

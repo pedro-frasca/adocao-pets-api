@@ -7,12 +7,25 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/usuarios")
 @CrossOrigin
 public class UsuarioController {
     @Autowired
     private UsuarioService usuarioService;
+
+    @GetMapping
+    public ResponseEntity<List<Usuario>> listarUsuarios() {
+        List<Usuario> usuarios = usuarioService.listarTodos();
+
+        // Dica de segurança: Em um cenário real, você poderia querer
+        // limpar a senha antes de devolver a lista, para não expor o hash.
+        usuarios.forEach(u -> u.setSenha(null));
+
+        return ResponseEntity.ok(usuarios);
+    }
 
     @PostMapping("/cadastrar")
     public ResponseEntity<?> cadastrarUsuario(@RequestBody Usuario usuario) {

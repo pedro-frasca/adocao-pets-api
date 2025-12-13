@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/adocao-api.iml" filepath="$PROJECT_DIR$/.idea/adocao-api.iml" />
+      <module fileurl="file://$PROJECT_DIR$/adocao-api/adocao-api.iml" filepath="$PROJECT_DIR$/adocao-api/adocao-api.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/adocao-pets-api.iml" filepath="$PROJECT_DIR$/.idea/adocao-pets-api.iml" />
     </modules>
   </component>
 </project>
